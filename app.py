@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import streamlit as st
 import pandas as pd
 
@@ -39,3 +38,4 @@ st.success("Dashboard Ready!")
 =======
 
 >>>>>>> 62033b8294cf34e6cda2b2c41f9619bda8f11550
+
