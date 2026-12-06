@@ -1,4 +1,6 @@
 import pandas as pd
+import matplotlib.pyplot as plt
+
 #Clean Customers File
 customers = pd.read_csv("customers_messy.csv")
 customers = customers.drop_duplicates()
@@ -15,3 +17,23 @@ payments = payments.drop_duplicates()
 payments.to_csv("payments_clean.csv", index=False)
 
 print("Done! All 3 files are cleaned")
+
+#Chart 1 Area booking
+plt.figure()
+bookings['area'].value_counts().plot(kind='bar')
+plt.savefig('chart1_area_bookings.png')
+plt.close()
+
+#Chart 2 Payment Method
+plt.figure()
+payments['method'].value_counts().plot(kind='pie',autopct='%1.1f%%')
+plt.savefig('chart2_payments.png')
+plt.close()
+
+#Chart 3 bookings over time
+plt.figure()
+plt.plot(range(len(bookings)),marker='o')
+plt.savefig('chart3_bookings_time.png')
+plt.close()
+print("3 Charts Done!")
+
